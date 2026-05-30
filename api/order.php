@@ -80,6 +80,11 @@ try {
         ]);
     }
 
+    $stmtStock = $pdo->prepare('UPDATE products SET stock = GREATEST(stock - ?, 0) WHERE id = ?');
+    foreach ($items as $item) {
+        $stmtStock->execute([intval($item['qty']), intval($item['id'])]);
+    }
+
     $pdo->commit();
 
     echo json_encode(['success' => true, 'order_id' => $orderId, 'total' => $total]);

@@ -228,6 +228,12 @@
     .checkout-form .back-btn:hover{color:#fff;}
     .cart-foot .btn{margin-bottom:.4rem;}
 
+    /* ==================== SEARCH ==================== */
+    .search-bar{margin-bottom:1.25rem;}
+    .search-bar input{width:100%;padding:.65rem 1rem;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.05);color:#fff;font-size:.9rem;outline:none;transition:border .2s;box-sizing:border-box;}
+    .search-bar input:focus{border-color:var(--gb);}
+    .search-bar input::placeholder{color:rgba(255,255,255,.3);}
+
     /* ==================== RESPONSIVE ==================== */
     @media(max-width:900px){
       .nav ul{display:none;}
@@ -360,6 +366,9 @@
       <p class="sec-tag">Productos</p>
       <h2 class="sec-title" id="ptitle">Los más vendidos</h2>
     </div>
+    <div class="search-bar gsap-reveal">
+      <input type="text" id="searchInput" placeholder="Buscar productos por nombre o marca...">
+    </div>
     <div class="filters gsap-reveal" id="ftabs"></div>
     <div class="swiper swiper-products gsap-reveal">
       <div class="swiper-wrapper" id="pwrapper"></div>
@@ -443,7 +452,7 @@
         </div>
         <p style="max-width:260px;font-size:.8rem;">Tienda especializada en equipo para motociclistas en Armenia, Quindío. Las mejores marcas, los mejores precios.</p>
       </div>
-      <div><h4>Navegación</h4><a href="#categorias">Categorías</a><a href="#productos">Productos</a><a href="#marcas">Marcas</a><a href="#pagos">Pagos</a></div>
+      <div><h4>Navegación</h4><a href="#categorias">Categorías</a><a href="#productos">Productos</a><a href="#marcas">Marcas</a><a href="#pagos">Pagos</a><a href="track.php">Rastrear pedido</a></div>
       <div><h4>Contacto</h4><a href="https://wa.me/573104984257">WhatsApp: 310 498 4257</a><a href="mailto:districaascos@gmail.com">districaascos@gmail.com</a><p>📍 Armenia, Quindío</p></div>
       <div><h4>Horarios</h4><p>Lun - Sáb: 8 am - 6:30 pm</p><p>Dom y Festivos: 9 am - 2 pm</p></div>
     </div>
@@ -673,10 +682,17 @@
     let AP=[];
     const CN={cascos:'Cascos',chaquetas:'Chaquetas',guantes:'Guantes',pantalones:'Pantalones'};
     let mySwiper;
+    let currentCat='todas';
+    let searchTerm='';
 
     function RP(cat){
+      currentCat=cat;
       const w=document.getElementById('pwrapper'),t=document.getElementById('ptitle');
       let f=cat&&cat!=='todas'?AP.filter(p=>p.category===cat):AP;
+      if(searchTerm){
+        const st=searchTerm.toLowerCase();
+        f=f.filter(p=>p.name.toLowerCase().includes(st)||p.brand.toLowerCase().includes(st));
+      }
       t.textContent=cat&&cat!=='todas'?(CN[cat]||cat):'Los más vendidos';
       if(!f.length){w.innerHTML='<div class="swiper-slide"><div class="pempty"><p style="font-size:2.5rem;opacity:.2;">📦</p><p>No hay productos aquí aún</p></div></div>';return;}
       w.innerHTML=f.map(p=>{
@@ -706,7 +722,12 @@
       c.onclick=e=>{const t=e.target.closest('.flt');if(t){RF(t.dataset.cat);RP(t.dataset.cat)}};
     }
 
-    fetch('products.json').then(r=>r.json()).then(d=>{AP=d;RF('todas');RP('todas')});
+    fetch('api/products.php').then(r=>r.json()).then(d=>{if(!d||!d.length)throw new Error();AP=d;RF('todas');RP('todas')}).catch(()=>{fetch('products.json').then(r=>r.json()).then(d=>{AP=d;RF('todas');RP('todas')})});
+
+    document.getElementById('searchInput').addEventListener('input',function(){
+      searchTerm=this.value;
+      RP(currentCat);
+    });
 
     document.querySelectorAll('.cat-card').forEach(c=>{
       c.onclick=()=>{const cat=c.dataset.cat;RF(cat);RP(cat);document.getElementById('productos').scrollIntoView({behavior:'smooth'});};
