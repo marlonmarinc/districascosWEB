@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "category": "cascos",
+    "brand": "X-TRONG",
+    "name": "Casco X-TRONG Deportivo",
+    "price": 450000,
+    "oldPrice": 580000,
+    "image": "img/xtrong1.jpeg",
+    "badge": "Oferta",
+    "stock": 10
+  },
+  {
+    "id": 2,
+    "category": "chaquetas",
+    "brand": "Shaft",
+    "name": "Chaqueta Shaft Raptor",
+    "price": 620000,
+    "oldPrice": null,
+    "image": "img/xtrong1.jpeg",
+    "badge": "",
+    "stock": 5
+  },
+  {
+    "id": 3,
+    "category": "guantes",
+    "brand": "MT",
+    "name": "Guantes MT Blade",
+    "price": 210000,
+    "oldPrice": null,
+    "image": "img/xtrong1.jpeg",
+    "badge": "Nuevo",
+    "stock": 15
+  },
+  {
+    "id": 4,
+    "category": "cascos",
+    "brand": "HRO",
+    "name": "Casco HRO Carbon",
+    "price": 1280000,
+    "oldPrice": null,
+    "image": "img/xtrong1.jpeg",
+    "badge": "",
+    "stock": 3
+  },
+  {
+    "id": 5,
+    "category": "pantalones",
+    "brand": "Fox",
+    "name": "Pantalón Fox Racing",
+    "price": 380000,
+    "oldPrice": 450000,
+    "image": "img/xtrong1.jpeg",
+    "badge": "Oferta",
+    "stock": 7
+  },
+  {
+    "id": 6,
+    "category": "guantes",
+    "brand": "Alpinestars",
+    "name": "Guantes Alpinestars SP-8",
+    "price": 320000,
+    "oldPrice": null,
+    "image": "img/xtrong1.jpeg",
+    "badge": "",
+    "stock": 0
+  }
+]
