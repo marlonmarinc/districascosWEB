@@ -70,7 +70,7 @@ CREATE TABLE order_items (
 
 -- Datos iniciales
 INSERT INTO users (username, password, full_name, role) VALUES
-  ('admin', '$2y$10$7.dUHXZrkJRn3JDVzeAMhuarWa6W4zp36I2anA3hm/RJLNW64rX.y', 'Administrador', 'admin');
+  ('admin', '$2y$10$PnjWP9zmhCkLe6MgEH4Yzu0PD4DXS2bTDhsU7uehsD1n7KKfRiAlq', 'Administrador', 'admin');
 
 INSERT INTO categories (name, slug, icon, sort_order) VALUES
   ('Cascos', 'cascos', '🪖', 1),
